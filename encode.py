@@ -124,6 +124,9 @@ def main():
         except ValueError:
             parser.error("Graus devem ser numericos.")
 
+        if graus % 15 != 0 or graus == 0:
+            parser.error("Offsets devem ser multiplos de 15 não nulos")
+
         return ler_offset(graus, direcao)
 
     hora_partida = args.horario_partida
