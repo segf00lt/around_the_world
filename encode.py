@@ -14,31 +14,27 @@ def encode_number(n: int) -> str:
 
 
 def converter_horario(horario: str) -> int:
-    try:
-        horas, minutos = map(int, horario.split(":"))
-    except ValueError:
-        raise argparse.ArgumentTypeError("Use HH:MM.")
+    horas = int(horario)
 
-    if not (0 <= horas < 24 and 0 <= minutos < 60):
+    if not (0 <= horas < 24):
         raise argparse.ArgumentTypeError("Horario invalido.")
 
     return horas
 
 
-def converter_duracao(horas: float) -> int:
+def converter_duracao(horas: int) -> int:
     return round(horas)
 
 
-def converter_offset(graus: float, direcao: str) -> int:
-    offset = round(graus / 15)
-
+def converter_offset(graus: int, direcao: str) -> int:
+    offset = graus
     if direcao == "oeste":
         return -offset
 
     return offset
 
 
-def ler_offset(graus: float, direcao: str) -> int:
+def ler_offset(graus: int, direcao: str) -> int:
     return converter_offset(graus, direcao)
 
 
@@ -50,9 +46,9 @@ def encode_direto(
 ):
     parametros = [
         hora_partida,
-        duracao_1,
         offset_origem,
         offset_destino,
+        duracao_1,
     ]
 
     return "d" + "".join(encode_number(n) for n in parametros)
@@ -69,9 +65,9 @@ def encode_conexao(
 ):
     parametros = [
         hora_partida,
-        duracao_1,
         offset_origem,
         offset_hub,
+        duracao_1,
         offset_destino,
         tempo_espera,
         duracao_2,
@@ -93,7 +89,7 @@ def main():
     )
 
     parser.add_argument("--horario-partida", required=True, type=converter_horario)
-    parser.add_argument("--duracao-1", required=True, type=float)
+    parser.add_argument("--duracao-1", required=True, type=int)
 
     parser.add_argument("--offset-origem", nargs=2, required=True,
                         metavar=("GRAUS", "DIRECAO"))
@@ -104,8 +100,8 @@ def main():
     parser.add_argument("--offset-hub", nargs=2,
                         metavar=("GRAUS", "DIRECAO"))
 
-    parser.add_argument("--tempo-espera", type=float)
-    parser.add_argument("--duracao-2", type=float)
+    parser.add_argument("--tempo-espera", type=int)
+    parser.add_argument("--duracao-2", type=int)
 
     args = parser.parse_args()
 
@@ -120,12 +116,12 @@ def main():
             parser.error("Direcao deve ser leste ou oeste.")
 
         try:
-            graus = float(graus)
+            graus = int(graus)
         except ValueError:
             parser.error("Graus devem ser numericos.")
 
-        if graus % 15 != 0 or graus == 0:
-            parser.error("Offsets devem ser multiplos de 15 não nulos")
+        if graus % 15 != 0:
+            parser.error("Offsets devem ser multiplos de 15")
 
         return ler_offset(graus, direcao)
 

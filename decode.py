@@ -7,6 +7,8 @@ import sys
 
 
 
+NUMERO = r"(?:1+0*|0)?[+-]?\$"
+
 PADRAO_DIRETO = re.compile(
     rf"<d({NUMERO})({NUMERO})"
 )
@@ -16,8 +18,6 @@ PADRAO_CONEXAO = re.compile(
 )
 
 
-
-NUMERO = r"(?:1+0*|0)?[+-]?\$"
 
 
 def decode_number(numero: str) -> int:
